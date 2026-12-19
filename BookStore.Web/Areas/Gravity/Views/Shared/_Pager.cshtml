@@ -1,0 +1,11 @@
+﻿@model (int Page, int TotalPages, string? Search)
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex align-items-center gap-2 mt-3">
+        <a asp-action="Index" asp-route-page="1" asp-route-search="@Model.Search" class="btn btn-sm btn-outline-secondary">«</a>
+        <a asp-action="Index" asp-route-page="@Math.Max(1, Model.Page - 1)" asp-route-search="@Model.Search" class="btn btn-sm btn-outline-secondary">‹</a>
+        <span>Strona <strong>@Model.Page</strong> / @Model.TotalPages</span>
+        <a asp-action="Index" asp-route-page="@Math.Min(Model.TotalPages, Model.Page + 1)" asp-route-search="@Model.Search" class="btn btn-sm btn-outline-secondary">›</a>
+        <a asp-action="Index" asp-route-page="@Model.TotalPages" asp-route-search="@Model.Search" class="btn btn-sm btn-outline-secondary">»</a>
+    </nav>
+}

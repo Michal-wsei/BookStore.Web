@@ -12,6 +12,29 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Views\Books\Create.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Books\Delete.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Books\Details.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Books\Edit.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Books\Index.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Publishers\Create.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Publishers\Delete.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Publishers\Details.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Publishers\Edit.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\Publishers\Index.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\BookLanguages\Create.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\BookLanguages\Delete.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\BookLanguages\Details.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\BookLanguages\Edit.cshtml" />
+    <_ContentIncludedByDefault Remove="Views\BookLanguages\Index.cshtml" />
   </ItemGroup>
 
 </Project>

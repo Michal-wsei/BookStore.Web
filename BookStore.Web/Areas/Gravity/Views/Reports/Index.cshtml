@@ -1,0 +1,51 @@
+﻿@model List<PublisherStats>
+
+<h2>Raport wydawców (ADO.NET)</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+    <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Nazwa wydawcy..." />
+    <input type="number" name="top" value="@ViewBag.Top" class="form-control" style="max-width:120px" min="1" max="100" />
+    <button type="submit" class="btn btn-primary">Pokaż</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Wydawca</th>
+        <th>Książki</th>
+        <th>Pierwszy rok</th>
+        <th>Ostatni rok</th>
+        <th>Śr. stron</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.Name</td>
+            <td>@s.BookCount</td>
+            <td>@s.FirstYear</td>
+            <td>@s.LastYear</td>
+            <td>@s.AvgPages.ToString("F0")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h4>Scalenie zduplikowanych wydawców (transakcja)</h4>
+<form asp-action="Merge" method="post" class="d-flex gap-2">
+    <input type="number" name="fromId" class="form-control" placeholder="ID do usunięcia (np. 885)" required />
+    <input type="number" name="toId" class="form-control" placeholder="ID docelowe (np. 884)" required />
+    <button type="submit" class="btn btn-warning">Scal wydawców</button>
+</form>
