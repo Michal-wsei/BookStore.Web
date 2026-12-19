@@ -1,27 +1,48 @@
+using BookStore.Web.Filters;
+using BookStore.Web.Middleware;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<RequestStats>();
+builder.Services.AddScoped<LogActionFilter>();
+builder.Services.AddControllersWithViews(o => o.Filters.Add<GlobalExceptionFilter>());
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseMiddleware<RequestTimingMiddleware>();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+app.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}");
+
 app.UseStaticFiles();
-
 app.UseRouting();
-
 app.UseAuthorization();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapControllerRoute("admin-area",
+    "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
+
+app.MapControllerRoute("books-by-year",
+    "books/year/{year:int:min(1450)}",
+    new { controller = "Book", action = "ByYear" });
+
+app.MapControllerRoute("books-by-isbn",
+    "books/isbn/{isbn:regex(^\\d{{13}}$)}",
+    new { controller = "Book", action = "ByIsbn" });
+
+app.MapControllerRoute("books-archive",
+    "archive/{year:int}/{month:int:range(1,12)}",
+    new { controller = "Book", action = "ByYear" });
+
+app.MapControllerRoute("docs",
+    "docs/{*path}",
+    new { controller = "Home", action = "Docs" });
+
+app.MapControllerRoute("default",
+    "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

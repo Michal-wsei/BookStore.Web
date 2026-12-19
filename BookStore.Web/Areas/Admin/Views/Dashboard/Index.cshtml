@@ -1,0 +1,13 @@
+﻿<h2>Panel administratora</h2>
+<p>Łączna liczba żądań: <strong>@ViewBag.TotalRequests</strong></p>
+
+<h4>Top 5 najpopularniejszych ścieżek</h4>
+<table class="table table-sm">
+    <thead><tr><th>Ścieżka</th><th>Liczba żądań</th></tr></thead>
+    <tbody>
+    @foreach (var item in (IEnumerable<KeyValuePair<string, long>>)ViewBag.TopPaths)
+    {
+        <tr><td>@item.Key</td><td>@item.Value</td></tr>
+    }
+    </tbody>
+</table>

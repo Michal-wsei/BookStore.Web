@@ -1,0 +1,12 @@
+﻿@model List<string>
+<h2>Autorzy</h2>
+<form asp-action="Add" method="post" class="d-flex gap-2 mb-3">
+    <input type="text" name="name" class="form-control" placeholder="Imię i nazwisko autora" required />
+    <button class="btn btn-primary" type="submit">Dodaj</button>
+</form>
+<ul class="list-group">
+    @foreach (var a in Model)
+    {
+        <li class="list-group-item">@a</li>
+    }
+</ul>

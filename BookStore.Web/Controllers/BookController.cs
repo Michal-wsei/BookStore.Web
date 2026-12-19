@@ -1,20 +1,43 @@
 ﻿using System.Text;
 using BookStore.Web.Models;
 using Microsoft.AspNetCore.Mvc;
+using BookStore.Web.Filters;
 
 namespace BookStore.Web.Controllers;
 
+[ServiceFilter(typeof(LogActionFilter))]
+[MeasureTime]
 public class BookController : Controller
 {
     public IActionResult Hello() => Content("Witaj w BookStore!", "text/plain; charset=utf-8");
 
     public IActionResult Status(int code = 200) => StatusCode(code);
 
+    [HttpGet("Book/Details/{id:int}")]
     public IActionResult Details(int id)
     {
+        var book = BookStoreMemory.Books.FirstOrDefault(b => b.Id == id);
+        if (book is null) return NotFound();
         ViewBag.Id = id;
-        return View();
+        return View(book);
     }
+
+    public IActionResult ByYear(int year)
+    {
+        var books = BookStoreMemory.Books
+            .Where(b => b.PublicationDate?.Year == year)
+            .ToList();
+        return View("Index", books);
+    }
+
+    public IActionResult ByIsbn(string isbn)
+    {
+        var book = BookStoreMemory.Books
+            .FirstOrDefault(b => b.Isbn.Replace("-", "").Replace(" ", "") == isbn);
+        if (book is null) return NotFound();
+        return RedirectToAction(nameof(Details), new { id = book.Id });
+    }
+
 
     public IActionResult Echo([FromQuery] string name = "nieznajomy", [FromQuery] int count = 1) =>
         Content(string.Join("\n", Enumerable.Repeat($"Cześć, {name}!", Math.Clamp(count, 1, 20))));
