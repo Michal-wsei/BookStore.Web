@@ -1,0 +1,5 @@
+﻿Zadanie D1 (AddSingleton zamiast AddScoped): W trybie Development kontener DI zgłasza wyjątek InvalidOperationException (Cannot consume scoped service 'AppDbContext' from singleton 'IBookService'). Dzieje się tak, ponieważ AppDbContext ma cykl życia Scoped (jedna instancja na żądanie HTTP) i nie może być bezpiecznie współdzielony przez pojedynczą instancję Singleton (współbieżny dostęp, wycieki pamięci i przestarzały stan encji).
+
+Zadanie D2 (IBookService zamiast AppDbContext): Kontroler pozostaje odseparowany od szczegółów warstwy danych (EF Core / SQLite) zgodnie z zasadą odwrócenia zależności (DIP). W testach jednostkowych (Lab 7) pozwala to łatwo podmienić bazę danych na prostą atrapę/mocka (np. z użyciem Moq lub klasy w pamięci), bez uruchamiania prawdziwej bazy.
+
+AsNoTracking() vs bez niego: Zapytanie SQL wysyłane do bazy jest identyczne. Różnica leży w pamięci aplikacji — bez AsNoTracking() EF Core zapisuje migawkę każdej pobranej encji w ChangeTracker (_db.ChangeTracker.Entries().Count() > 0), co zużywa więcej pamięci i czasu CPU, choć dla operacji tylko do odczytu nie jest potrzebne.

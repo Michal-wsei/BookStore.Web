@@ -1,0 +1,10 @@
+﻿@model BookStore.Web.Models.Book
+
+<h2>Usuń książkę</h2>
+<p>Czy na pewno chcesz usunąć książkę <strong>@Model.Title</strong> (@Model.Author)?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Tak, usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

@@ -1,4 +1,4 @@
-﻿@model List<BookStore.Web.Models.Book>
+﻿@model BookStore.Web.Services.PagedResult<BookStore.Web.Models.Book>
 
 @section Styles {
     <style>
@@ -6,19 +6,51 @@
     </style>
 }
 
-<h2>Książki</h2>
-<a asp-action="Create" class="btn btn-primary mb-3">+ Dodaj książkę</a>
+<h2>Książki (@Model.TotalCount)</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ Dodaj książkę</a>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Szukaj po tytule lub ISBN..." />
+        <select name="sort" class="form-select">
+            <option value="title" selected="@(ViewBag.Sort == "title")">Tytuł</option>
+            <option value="price" selected="@(ViewBag.Sort == "price")">Cena</option>
+            <option value="date" selected="@(ViewBag.Sort == "date")">Data wydania</option>
+        </select>
+        <select name="dir" class="form-select">
+            <option value="asc" selected="@(ViewBag.Dir == "asc")">Rosnąco</option>
+            <option value="desc" selected="@(ViewBag.Dir == "desc")">Malejąco</option>
+        </select>
+        <button type="submit" class="btn btn-outline-secondary">Filtruj</button>
+    </form>
+</div>
+
 <table class="table">
     <thead>
-        <tr><th>Tytuł</th><th>Autor</th><th>Rok</th><th>Cena</th></tr>
+        <tr><th>Tytuł</th><th>Autor</th><th>Rok</th><th>Cena</th><th>Akcje</th></tr>
     </thead>
     <tbody>
-        @foreach (var b in Model)
-        {
-            <partial name="_BookRow" model="b" />
-        }
+    @foreach (var b in Model.Items)
+    {
+        <partial name="_BookRow" model="b" />
+    }
     </tbody>
 </table>
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex gap-2">
+        @for (var p = 1; p <= Model.TotalPages; p++)
+        {
+            <a asp-action="Index"
+               asp-route-page="@p"
+               asp-route-search="@ViewBag.Search"
+               asp-route-sort="@ViewBag.Sort"
+               asp-route-dir="@ViewBag.Dir"
+               class="btn btn-sm @(p == Model.Page ? "btn-primary" : "btn-outline-primary")">@p</a>
+        }
+    </nav>
+}
 
 @section Scripts {
     <script>
